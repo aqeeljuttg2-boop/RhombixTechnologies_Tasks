@@ -1,0 +1,6 @@
+{
+  "name": "To-Do List",
+  "description": "A simple, clean, and modern To-Do list application built with pure HTML, CSS, and JavaScript with Local Storage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

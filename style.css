@@ -1,0 +1,504 @@
+/* 
+  =========================================
+  SIMPLE TO-DO LIST - CUSTOM STYLESHEET
+  =========================================
+  Designed with Inter font, polished Slate palette,
+  emerald accents, and fluid responsive spacing.
+*/
+
+/* CSS Custom Design Variables */
+:root {
+  --bg-primary: #f8fafc;        /* Slate 50 - clean elegant background */
+  --bg-card: #ffffff;           /* Pure white card container */
+  --text-main: #0f172a;         /* Slate 900 - high contrast text */
+  --text-muted: #64748b;        /* Slate 500 - descriptions and counters */
+  --text-completed: #94a3b8;    /* Slate 400 - struck tasks */
+  
+  --color-primary: #10b981;       /* Emerald 500 - positive accent green */
+  --color-primary-hover: #059669; /* Emerald 600 - hover state */
+  --color-border: #e2e8f0;        /* Slate 200 - soft borders */
+  --color-border-focus: #10b981;  /* Emerald focus ring */
+  
+  --color-danger: #ef4444;        /* Red 500 - high contrast delete */
+  --color-danger-hover: #dc2626;  /* Red 600 - hover delete */
+  --color-warning: #f59e0b;       /* Amber 500 - edit highlights */
+  --color-warning-hover: #d97706; /* Amber 600 - edit hover */
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 3px -1px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.06), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Resets & Typography */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Container - Central Alignment */
+.app-container {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Main Interactive Card */
+.todo-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: 2.25rem;
+  transition: transform var(--transition-normal);
+}
+
+/* Header Sections */
+.todo-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ecfdf5;  /* Emerald 50 light */
+  color: var(--color-primary);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  transition: transform var(--transition-normal);
+}
+
+.todo-header:hover .header-icon-container {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.header-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.todo-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.25rem;
+}
+
+.todo-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Input Form Segment */
+.todo-input-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+#todo-input {
+  flex: 1;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+#todo-input:focus {
+  background-color: var(--bg-card);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+#todo-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Add Button Styling */
+.add-btn {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.add-btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* List Area */
+.list-container {
+  position: relative;
+  min-height: 120px;
+}
+
+.todo-list {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Task Item Block */
+.todo-item {
+  background-color: #fafafa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.25rem 0.5rem;
+  transition: all var(--transition-normal);
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.todo-item:hover {
+  background-color: #ffffff;
+  border-color: #d1d5db;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Normal View State & Edit State Panels */
+.task-view-panel,
+.task-edit-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 0.5rem;
+}
+
+.task-edit-panel {
+  display: none; /* hidden by default */
+  gap: 0.75rem;
+}
+
+/* If the item is in editing state */
+.todo-item.editing {
+  background-color: #ffffff;
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.todo-item.editing .task-view-panel {
+  display: none;
+}
+
+.todo-item.editing .task-edit-panel {
+  display: flex;
+}
+
+/* Custom Checkbox and Label Layout */
+.task-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Hide standard check but retain accessibility styling */
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.task-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  user-select: none;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  padding: 0.4rem 0;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+/* Custom Checkbox Design */
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.task-checkbox-wrapper:hover .custom-checkbox {
+  border-color: var(--color-primary);
+  background-color: #f0fdf4;
+}
+
+.task-checkbox:checked + .custom-checkbox {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkmark-icon {
+  width: 12px;
+  height: 12px;
+  color: white;
+  stroke-width: 4px !important;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-fast);
+}
+
+.task-checkbox:checked + .custom-checkbox .checkmark-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Checked styling */
+.task-checkbox:checked ~ .task-label {
+  color: var(--text-completed);
+  text-decoration: line-through;
+}
+
+/* Edit Panel Input */
+.task-edit-input {
+  flex: 1;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.task-edit-input:focus {
+  background-color: white;
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+}
+
+/* Button Group Layout & Actions */
+.task-actions,
+.edit-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-edit-action,
+.btn-delete-action,
+.btn-save-action,
+.btn-cancel-action {
+  border: none;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--text-muted);
+}
+
+.btn-edit-action:hover {
+  background-color: #fef3c7; /* yellow 100 */
+  color: #d97706; /* yellow 600 */
+}
+
+.btn-delete-action:hover {
+  background-color: #fee2e2; /* red 100 */
+  color: var(--color-danger);
+}
+
+.btn-save-action {
+  color: var(--color-primary);
+}
+
+.btn-save-action:hover {
+  background-color: #d1fae5; /* green 100 */
+  color: var(--color-primary-hover);
+}
+
+.btn-cancel-action {
+  color: var(--text-muted);
+}
+
+.btn-cancel-action:hover {
+  background-color: #f1f5f9; /* slate 100 */
+  color: var(--text-main);
+}
+
+/* Customize SVG sizes inside buttons */
+.btn-edit-action svg,
+.btn-delete-action svg,
+.btn-save-action svg,
+.btn-cancel-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Empty View Indicator styling */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  animation: fadeIn var(--transition-normal);
+}
+
+.empty-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc;
+  border: 1px dashed var(--color-border);
+  color: #cbd5e1;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.85rem;
+}
+
+.empty-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.empty-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.15rem;
+}
+
+.empty-subtext {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer Section */
+.todo-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-counter {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+#pending-count {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Entry Animation Definitions */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Scaling Overrides */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+  
+  .todo-card {
+    padding: 1.5rem 1.25rem;
+  }
+  
+  .todo-input-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .add-btn {
+    padding: 0.8rem;
+    justify-content: center;
+  }
+  
+  .todo-header {
+    margin-bottom: 1.5rem;
+  }
+}
